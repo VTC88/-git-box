@@ -574,6 +574,11 @@ class TweaksViewModel(
 
     private fun loadAutoTranslate() {
         viewModelScope.launch {
+            tweaksRepository.getAutoTranslateDescriptions().collect { enabled ->
+                _state.update { it.copy(autoTranslateDescriptions = enabled) }
+            }
+        }
+        viewModelScope.launch {
             tweaksRepository.getAutoTranslateEnabled().collect { enabled ->
                 _state.update { it.copy(autoTranslateEnabled = enabled) }
             }
@@ -1278,6 +1283,10 @@ class TweaksViewModel(
                         _events.send(TweaksEvent.OnAppLanguageChangeRequiresRestart)
                     }
                 }
+            }
+
+            is TweaksAction.OnAutoTranslateDescriptionsToggle -> {
+                viewModelScope.launch { tweaksRepository.setAutoTranslateDescriptions(action.enabled) }
             }
 
             is TweaksAction.OnAutoTranslateEnabledToggle -> {

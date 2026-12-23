@@ -1138,6 +1138,8 @@
     <string name="translation_auto_subtitle">打开仓库时自动翻译 README 和发布说明，目标语言跟随应用语言。</string>
     <string name="translation_auto_target_followup">跟随应用语言（%1$s）</string>
     <string name="translation_auto_target_label">翻译为</string>
+    <string name="translation_auto_descriptions_title">自动翻译项目简介</string>
+    <string name="translation_auto_descriptions_subtitle">浏览时用所选语言显示公开项目的简介。</string>
     <string name="translation_auto_title">自动翻译仓库</string>
     <string name="translation_card_cancel">取消</string>
     <string name="translation_card_change_language">更改语言</string>

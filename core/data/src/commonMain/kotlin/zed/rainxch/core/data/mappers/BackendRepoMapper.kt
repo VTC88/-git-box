@@ -22,6 +22,7 @@ fun BackendRepoResponse.toSummary(platform: DiscoveryPlatform = DiscoveryPlatfor
                 htmlUrl = "https://github.com/${owner.login}",
             ),
         description = description,
+        hasPublicDescription = true,
         defaultBranch = defaultBranch ?: "main",
         htmlUrl = htmlUrl,
         stargazersCount = stargazersCount,

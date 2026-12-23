@@ -152,7 +152,7 @@ class SearchRepositoryImpl(
                         }
                     }.getOrNull() ?: return emptyList()
 
-            val privateItems = response.items.filter { it.private }
+            val privateItems = response.items.filter { it.private == true }
             if (platform == DiscoveryPlatform.All) {
                 privateItems.map { it.toSummary() }
             } else {
@@ -200,6 +200,7 @@ class SearchRepositoryImpl(
                             htmlUrl = repo.owner.htmlUrl,
                         ),
                     description = repo.description,
+                    hasPublicDescription = repo.isPrivate == false && repo.isInternal != true,
                     defaultBranch = repo.defaultBranch ?: "main",
                     htmlUrl = repo.htmlUrl,
                     stargazersCount = repo.starsCount,

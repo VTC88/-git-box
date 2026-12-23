@@ -34,3 +34,4 @@ Platform filter type is `DiscoveryPlatform` (core/domain).
 - Not a bottom-bar tab (`BottomNavigationUtils.allowedScreens` leaves it out): on a phone it is pushed from the Classic tab card's search field or Manga's search button on Explore and Top Charts, and the Desktop sidebar keeps it as a destination.
 - The query field and the filters button are `KomiTopBar`'s `search` and `actions`, one row at the top with a back arrow (none on Desktop).
 - Clipboard auto-detect (gated by `TweaksRepository.getAutoDetectClipboardLinks()`) surfaces GitHub URLs from clipboard as a dismissible banner.
+- Public descriptions use the shared card translator; private or unclassified metadata is never sent to a translation provider automatically.

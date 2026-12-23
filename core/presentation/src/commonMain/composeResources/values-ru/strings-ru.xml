@@ -1199,6 +1199,8 @@
     <string name="translation_auto_subtitle">Автоматически переводить README и заметки о выпуске при открытии репозитория. В качестве цели используется язык приложения.</string>
     <string name="translation_auto_target_followup">Следовать языку приложения (%1$s)</string>
     <string name="translation_auto_target_label">Переводить на</string>
+    <string name="translation_auto_descriptions_title">Автоперевод описаний проектов</string>
+    <string name="translation_auto_descriptions_subtitle">Переводить описания публичных проектов при просмотре.</string>
     <string name="translation_auto_title">Автоперевод репозиториев</string>
     <string name="translation_card_cancel">Отмена</string>
     <string name="translation_card_change_language">Сменить язык</string>

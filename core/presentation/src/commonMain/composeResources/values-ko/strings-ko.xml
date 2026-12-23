@@ -1187,6 +1187,8 @@
     <string name="translation_auto_subtitle">저장소를 열 때 README와 릴리스 노트를 자동으로 번역합니다. 앱 언어가 대상으로 사용됩니다.</string>
     <string name="translation_auto_target_followup">앱 언어 따름 (%1$s)</string>
     <string name="translation_auto_target_label">번역 대상</string>
+    <string name="translation_auto_descriptions_title">프로젝트 설명 자동 번역</string>
+    <string name="translation_auto_descriptions_subtitle">둘러보는 동안 공개 프로젝트의 소개를 번역합니다.</string>
     <string name="translation_auto_title">저장소 자동 번역</string>
     <string name="translation_card_cancel">취소</string>
     <string name="translation_card_change_language">언어 변경</string>

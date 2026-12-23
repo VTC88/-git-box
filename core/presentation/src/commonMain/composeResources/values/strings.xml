@@ -1287,6 +1287,8 @@
     <string name="skipped_updates_unskip_failure">Couldn't update skip preference</string>
 
     <!-- Auto-translate -->
+    <string name="translation_auto_descriptions_title">Auto-translate project descriptions</string>
+    <string name="translation_auto_descriptions_subtitle">Translate public project summaries as you browse.</string>
     <string name="translation_auto_title">Auto-translate repositories</string>
     <string name="translation_auto_subtitle">Translate README and release notes automatically when opening a repository. Uses your app language as the target.</string>
     <string name="translation_auto_target_label">Translate into</string>

@@ -22,7 +22,10 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6
       - name: Prepare Android SDK
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0"
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          cmdline-tools-version: '17093898'
+          packages: 'platform-tools platforms;android-37.0 build-tools;37.0.0'
       - name: Test and assemble optimized fork APK
         run: ./gradlew :feature:details:data:jvmTest :feature:details:presentation:jvmTest :androidApp:assembleRelease -PkomiStandalone=true --max-workers=3
       - name: Sign independently and verify
@@ -55,3 +58,36 @@ jobs:
           name: description-test-evidence
           path: feature/details/**/build/test-results/**/*.xml
           if-no-files-found: ignore
+
+  ui:
+    name: Exercise the signed release on Android
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: Komi-Store-Android-Release
+          path: install-apk
+      - name: Enable emulator acceleration on this disposable runner
+        run: |
+          sudo chmod a+rw /dev/kvm
+      - name: Install and browse the real APK in Simplified Chinese
+        uses: ReactiveCircus/android-emulator-runner@4c44018e59b437e86cdfc41da381398f93ed8808
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: python3 .github/scripts/description-ui-smoke.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: signed-apk-ui-evidence
+          path: ui-evidence/
+          if-no-files-found: warn

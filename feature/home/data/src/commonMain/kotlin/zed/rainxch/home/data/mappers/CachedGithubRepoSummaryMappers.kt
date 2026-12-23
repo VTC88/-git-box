@@ -18,6 +18,7 @@ fun CachedGithubRepoSummary.toGithubRepoSummary(): GithubRepoSummary =
                 htmlUrl = "https://github.com/${owner.login}",
             ),
         description = description,
+        hasPublicDescription = true,
         defaultBranch = defaultBranch,
         htmlUrl = htmlUrl,
         stargazersCount = stargazersCount,

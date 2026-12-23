@@ -1157,6 +1157,8 @@
     <string name="translation_auto_subtitle">リポジトリを開いたときに README とリリースノートを自動翻訳します。アプリの言語を翻訳先として使用します。</string>
     <string name="translation_auto_target_followup">アプリの言語に従う（%1$s）</string>
     <string name="translation_auto_target_label">翻訳先</string>
+    <string name="translation_auto_descriptions_title">プロジェクトの説明を自動翻訳</string>
+    <string name="translation_auto_descriptions_subtitle">閲覧中に公開プロジェクトの概要を翻訳します。</string>
     <string name="translation_auto_title">リポジトリを自動翻訳</string>
     <string name="translation_card_cancel">キャンセル</string>
     <string name="translation_card_change_language">言語を変更</string>

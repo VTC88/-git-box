@@ -1199,6 +1199,8 @@
     <string name="translation_auto_subtitle">Tłumacz automatycznie README i informacje o wydaniu przy otwieraniu repozytorium. Używa języka aplikacji jako docelowego.</string>
     <string name="translation_auto_target_followup">Zgodnie z językiem aplikacji (%1$s)</string>
     <string name="translation_auto_target_label">Tłumacz na</string>
+    <string name="translation_auto_descriptions_title">Automatycznie tłumacz opisy projektów</string>
+    <string name="translation_auto_descriptions_subtitle">Tłumaczy opisy publicznych projektów podczas przeglądania.</string>
     <string name="translation_auto_title">Automatyczne tłumaczenie repozytoriów</string>
     <string name="translation_card_cancel">Anuluj</string>
     <string name="translation_card_change_language">Zmień język</string>

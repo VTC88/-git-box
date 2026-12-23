@@ -1193,6 +1193,8 @@
     <string name="translation_auto_subtitle">রিপোজিটরি খোলার সময় README এবং রিলিজ নোট স্বয়ংক্রিয়ভাবে অনুবাদ করুন। আপনার অ্যাপের ভাষা লক্ষ্য হিসেবে ব্যবহৃত হবে।</string>
     <string name="translation_auto_target_followup">অ্যাপের ভাষা অনুসরণ করুন (%1$s)</string>
     <string name="translation_auto_target_label">এতে অনুবাদ করুন</string>
+    <string name="translation_auto_descriptions_title">প্রকল্পের বিবরণ স্বয়ংক্রিয়ভাবে অনুবাদ</string>
+    <string name="translation_auto_descriptions_subtitle">ব্রাউজ করার সময় উন্মুক্ত প্রকল্পের সারাংশ অনুবাদ করুন।</string>
     <string name="translation_auto_title">রিপোজিটরি স্বয়ংক্রিয় অনুবাদ</string>
     <string name="translation_card_cancel">বাতিল</string>
     <string name="translation_card_change_language">ভাষা পরিবর্তন</string>

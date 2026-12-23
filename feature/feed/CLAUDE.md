@@ -30,3 +30,4 @@ feature/feed/
 - Long-press opens `DiscoveryRepoCard`'s built-in action sheet (Share / Open on GitHub / seen toggle / Hide), unlike Home's VM-driven `RepositoryActionsSheet`. Hidden repos, and seen ones when hide-seen is on, are filtered in `rebuild()`.
 - Search is not a tab: in Manga (no tab card, `LocalTabCardSlot` null) the top bar also has `DiscoverySearchButton`, which sends `FeedAction.OnSearchClick`; `FeedRoot` opens Search.
 - Unused: `FeedPlatformBar`, and `FeedAction.OnProfileClick` (handled by `FeedRoot`, never dispatched).
+- Only public descriptions of composed cards are translated; sorting and navigation use the original repository.

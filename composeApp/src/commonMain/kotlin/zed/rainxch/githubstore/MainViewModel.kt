@@ -18,6 +18,7 @@ import zed.rainxch.core.domain.logging.KomiStoreLogger
 import zed.rainxch.core.domain.model.appearance.AccentId
 import zed.rainxch.core.domain.model.appearance.AppPersonality
 import zed.rainxch.core.domain.model.appearance.MangaPaperId
+import zed.rainxch.core.domain.repository.CardDescriptionRepository
 import zed.rainxch.core.domain.repository.InstalledAppsRepository
 import zed.rainxch.core.domain.repository.RateLimitRepository
 import zed.rainxch.core.domain.repository.TweaksRepository
@@ -34,6 +35,7 @@ class MainViewModel(
     private val syncUseCase: SyncInstalledAppsUseCase,
     private val logger: KomiStoreLogger,
     private val localizationManager: LocalizationManager,
+    val cardDescriptions: CardDescriptionRepository,
 ) : ViewModel() {
     private val _state = MutableStateFlow(MainState())
     val state = _state.asStateFlow()

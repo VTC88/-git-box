@@ -1168,6 +1168,8 @@
     <string name="translation_auto_subtitle">Traduit automatiquement le README et les notes de version à l'ouverture d'un dépôt. Utilise la langue de l'app comme cible.</string>
     <string name="translation_auto_target_followup">Selon la langue de l'app (%1$s)</string>
     <string name="translation_auto_target_label">Traduire en</string>
+    <string name="translation_auto_descriptions_title">Traduire les descriptions des projets</string>
+    <string name="translation_auto_descriptions_subtitle">Traduit les résumés des projets publics pendant la navigation.</string>
     <string name="translation_auto_title">Traduire les dépôts automatiquement</string>
     <string name="translation_card_cancel">Annuler</string>
     <string name="translation_card_change_language">Changer de langue</string>

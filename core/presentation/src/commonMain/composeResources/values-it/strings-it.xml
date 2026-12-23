@@ -1202,6 +1202,8 @@
     <string name="translation_auto_subtitle">Traduci automaticamente README e note di rilascio quando apri un repository. Usa la lingua dell'app come destinazione.</string>
     <string name="translation_auto_target_followup">Segui la lingua dell'app (%1$s)</string>
     <string name="translation_auto_target_label">Traduci in</string>
+    <string name="translation_auto_descriptions_title">Traduci le descrizioni dei progetti</string>
+    <string name="translation_auto_descriptions_subtitle">Traduce i riepiloghi dei progetti pubblici durante la navigazione.</string>
     <string name="translation_auto_title">Traduci repository automaticamente</string>
     <string name="translation_card_cancel">Annulla</string>
     <string name="translation_card_change_language">Cambia lingua</string>

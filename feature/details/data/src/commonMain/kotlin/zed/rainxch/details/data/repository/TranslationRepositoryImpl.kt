@@ -45,7 +45,8 @@ class TranslationRepositoryImpl(
         targetLanguage: String,
         sourceLanguage: String,
     ): TranslationResult {
-        val cacheKey = CacheKey(text, targetLanguage, sourceLanguage)
+        val provider = tweaksRepository.getTranslationProvider().first()
+        val cacheKey = CacheKey(text, targetLanguage, sourceLanguage, provider)
 
         cacheMutex.withLock {
             cache[cacheKey]?.let { cached ->
@@ -54,9 +55,29 @@ class TranslationRepositoryImpl(
             }
         }
 
-        val protection = protectFromTranslation(text)
+        val result = translateWithProvider(text, targetLanguage, sourceLanguage, provider, null)
 
-        val translator = resolveTranslator()
+        cacheMutex.withLock {
+            if (cache.size >= MAX_CACHE_SIZE) {
+                val firstKey = cache.keys.first()
+                cache.remove(firstKey)
+            }
+            cache[cacheKey] = CachedTranslation(result)
+        }
+        return result
+    }
+
+    internal suspend fun translateWithProvider(
+        text: String,
+        targetLanguage: String,
+        sourceLanguage: String,
+        provider: TranslationProvider,
+        endpoint: String?,
+        protectTerms: Boolean = false,
+    ): TranslationResult {
+        val protection = protectFromTranslation(text, protectTerms)
+
+        val translator = resolveTranslator(provider, endpoint)
         val chunks = chunkText(protection.maskedText, translator.maxChunkSize)
         val translatedParts = mutableListOf<Pair<String, String>>()
         var detectedLang: String? = null
@@ -75,23 +96,16 @@ class TranslationRepositoryImpl(
                 .joinToString("") { (text, delim) -> text + delim } +
                 translatedParts.lastOrNull()?.first.orEmpty()
 
-        val result =
-            TranslationResult(
-                translatedText = restoreProtectedSpans(joined, protection.spans),
-                detectedSourceLanguage = detectedLang,
-            )
-
-        cacheMutex.withLock {
-            if (cache.size >= MAX_CACHE_SIZE) {
-                val firstKey = cache.keys.first()
-                cache.remove(firstKey)
-            }
-            cache[cacheKey] = CachedTranslation(result)
-        }
-        return result
+        return TranslationResult(
+            translatedText = restoreProtectedSpans(joined, protection.spans, protectTerms),
+            detectedSourceLanguage = detectedLang,
+        )
     }
 
-    private fun protectFromTranslation(text: String): TranslationProtection {
+    private fun protectFromTranslation(
+        text: String,
+        protectTerms: Boolean,
+    ): TranslationProtection {
         val spans = mutableListOf<String>()
         var masked = text
 
@@ -135,6 +149,9 @@ class TranslationRepositoryImpl(
                 replaceWithMarker(spans, match.value)
             }
 
+        if (protectTerms) {
+            masked = descriptionTerms.replace(masked) { replaceWithMarker(spans, it.value) }
+        }
         return TranslationProtection(masked, spans)
     }
 
@@ -151,12 +168,14 @@ class TranslationRepositoryImpl(
     private fun restoreProtectedSpans(
         translated: String,
         spans: List<String>,
+        requireAll: Boolean,
     ): String {
         if (spans.isEmpty()) return translated
         var result = translated
         spans.forEachIndexed { i, original ->
 
             val pattern = Regex("⟦\\s*TR_\\s*${i}\\s*_END\\s*⟧")
+            if (requireAll && !pattern.containsMatchIn(result)) return ""
             result = pattern.replaceFirst(result, Regex.escapeReplacement(original))
         }
         return result
@@ -169,9 +188,11 @@ class TranslationRepositoryImpl(
 
     override fun getDeviceLanguageCode(): String = localizationManager.getPrimaryLanguageCode()
 
-    private suspend fun resolveTranslator(): Translator {
-        val provider = tweaksRepository.getTranslationProvider().first()
-        return when (provider) {
+    private suspend fun resolveTranslator(
+        provider: TranslationProvider,
+        endpoint: String?,
+    ): Translator =
+        when (provider) {
             TranslationProvider.GOOGLE -> {
                 googleTranslator
             }
@@ -188,7 +209,7 @@ class TranslationRepositoryImpl(
             }
 
             TranslationProvider.LIBRE_TRANSLATE -> {
-                val configured = tweaksRepository.getLibreTranslateBaseUrl().first()
+                val configured = endpoint ?: tweaksRepository.getLibreTranslateBaseUrl().first()
                 val baseUrl = configured.takeIf { it.isNotBlank() } ?: LIBRE_TRANSLATE_DEFAULT_URL
                 val apiKey = tweaksRepository.getLibreTranslateApiKey().first().takeIf { it.isNotBlank() }
                 LibreTranslator(
@@ -219,7 +240,6 @@ class TranslationRepositoryImpl(
                 )
             }
         }
-    }
 
     private fun chunkText(
         text: String,
@@ -289,6 +309,13 @@ class TranslationRepositoryImpl(
     }
 
     companion object {
+        private val descriptionTerms =
+            Regex(
+                "`[^`\\n]+`|(?<![A-Za-z0-9_])(?:" +
+                    "GitHub|GitLab|Kotlin|Flutter|Compose|Android|OpenAI|Docker|" +
+                    "Kubernetes|TypeScript|JavaScript|HTTPS?|JSON|SDK|API|CLI|GUI|SSH|SQL|TCP|UDP" +
+                    ")(?![A-Za-z0-9_])",
+            )
         private const val MAX_CACHE_SIZE = 50
         private const val CACHE_TTL_MS = 30 * 60 * 1000L
 
@@ -307,5 +334,6 @@ class TranslationRepositoryImpl(
         val text: String,
         val targetLanguage: String,
         val sourceLanguage: String,
+        val provider: TranslationProvider,
     )
 }

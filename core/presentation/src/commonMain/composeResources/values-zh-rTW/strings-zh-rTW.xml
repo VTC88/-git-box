@@ -1160,6 +1160,8 @@
     <string name="translation_auto_subtitle">開啟倉庫時自動翻譯 README 和釋出說明。以應用語言為目標語言。</string>
     <string name="translation_auto_target_followup">跟隨應用語言（%1$s）</string>
     <string name="translation_auto_target_label">翻譯為</string>
+    <string name="translation_auto_descriptions_title">自動翻譯專案簡介</string>
+    <string name="translation_auto_descriptions_subtitle">瀏覽時以所選語言顯示公開專案的簡介。</string>
     <string name="translation_auto_title">自動翻譯倉庫</string>
     <string name="translation_card_cancel">取消</string>
     <string name="translation_card_change_language">更改語言</string>

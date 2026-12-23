@@ -248,6 +248,10 @@ sealed interface TweaksAction {
 
     data object OnMicrosoftTranslatorCredentialsSave : TweaksAction
 
+    data class OnAutoTranslateDescriptionsToggle(
+        val enabled: Boolean,
+    ) : TweaksAction
+
     data class OnAutoTranslateEnabledToggle(
         val enabled: Boolean,
     ) : TweaksAction

@@ -1191,6 +1191,8 @@
     <string name="translation_auto_subtitle">रिपॉजिटरी खोलने पर README और रिलीज़ नोट्स स्वचालित रूप से अनुवाद करें। आपकी ऐप भाषा को लक्ष्य के रूप में उपयोग करता है।</string>
     <string name="translation_auto_target_followup">ऐप भाषा का अनुसरण करें (%1$s)</string>
     <string name="translation_auto_target_label">अनुवाद करें</string>
+    <string name="translation_auto_descriptions_title">प्रोजेक्ट के विवरण अपने आप अनुवाद करें</string>
+    <string name="translation_auto_descriptions_subtitle">ब्राउज़ करते समय सार्वजनिक प्रोजेक्ट के सारांश का अनुवाद करें।</string>
     <string name="translation_auto_title">रिपॉजिटरी स्वतः-अनुवाद करें</string>
     <string name="translation_card_cancel">रद्द करें</string>
     <string name="translation_card_change_language">भाषा बदलें</string>

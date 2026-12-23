@@ -17,6 +17,7 @@ fun GithubRepoNetworkModel.toSummary(): GithubRepoSummary =
                 htmlUrl = owner.htmlUrl,
             ),
         description = description,
+        hasPublicDescription = private == false,
         htmlUrl = htmlUrl,
         stargazersCount = stargazersCount,
         forksCount = forksCount,

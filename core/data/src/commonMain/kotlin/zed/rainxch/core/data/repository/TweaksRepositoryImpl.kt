@@ -343,6 +343,13 @@ class TweaksRepositoryImpl(
         }
     }
 
+    override fun getAutoTranslateDescriptions(): Flow<Boolean> = gatedGetFlow(K_AUTO_TRANSLATE_DESCRIPTIONS, true)
+
+    override suspend fun setAutoTranslateDescriptions(enabled: Boolean) {
+        migrationDeferred.await()
+        ksafe.put(K_AUTO_TRANSLATE_DESCRIPTIONS, enabled)
+    }
+
     override fun getAutoTranslateEnabled(): Flow<Boolean> = gatedGetFlow(K_AUTO_TRANSLATE_ENABLED, false)
 
     override suspend fun setAutoTranslateEnabled(enabled: Boolean) {
@@ -600,6 +607,7 @@ class TweaksRepositoryImpl(
         private const val K_MS_KEY = "microsoft_translator_key"
         private const val K_MS_REGION = "microsoft_translator_region"
         private const val K_APP_LANGUAGE = "app_language"
+        private const val K_AUTO_TRANSLATE_DESCRIPTIONS = "auto_translate_card_descriptions"
         private const val K_AUTO_TRANSLATE_ENABLED = "auto_translate_enabled"
         private const val K_AUTO_TRANSLATE_TARGET = "auto_translate_target_lang"
         private const val K_EXTERNAL_IMPORT_ENABLED = "external_import_enabled"

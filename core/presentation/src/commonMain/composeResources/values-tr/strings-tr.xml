@@ -1203,6 +1203,8 @@
     <string name="translation_auto_subtitle">Bir depo açıldığında README ve sürüm notları otomatik çevrilir. Uygulama dilinizi hedef olarak kullanır.</string>
     <string name="translation_auto_target_followup">Uygulama dilini izle (%1$s)</string>
     <string name="translation_auto_target_label">Şuna çevir</string>
+    <string name="translation_auto_descriptions_title">Proje açıklamalarını otomatik çevir</string>
+    <string name="translation_auto_descriptions_subtitle">Gezinirken herkese açık projelerin özetlerini çevirir.</string>
     <string name="translation_auto_title">Depoları otomatik çevir</string>
     <string name="translation_card_cancel">İptal</string>
     <string name="translation_card_change_language">Dili değiştir</string>

@@ -1229,6 +1229,8 @@
     <string name="translation_auto_subtitle">ترجمة README وملاحظات الإصدار تلقائياً عند فتح مستودع. تستخدم لغة التطبيق كهدف.</string>
     <string name="translation_auto_target_followup">اتباع لغة التطبيق (%1$s)</string>
     <string name="translation_auto_target_label">الترجمة إلى</string>
+    <string name="translation_auto_descriptions_title">ترجمة أوصاف المشاريع تلقائيًا</string>
+    <string name="translation_auto_descriptions_subtitle">ترجمة ملخصات المشاريع العامة أثناء التصفح.</string>
     <string name="translation_auto_title">ترجمة المستودعات تلقائياً</string>
     <string name="translation_card_cancel">إلغاء</string>
     <string name="translation_card_change_language">تغيير اللغة</string>

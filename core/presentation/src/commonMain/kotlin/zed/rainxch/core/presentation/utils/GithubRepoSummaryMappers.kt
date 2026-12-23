@@ -11,6 +11,7 @@ fun GithubRepoSummary.toUi(): GithubRepoSummaryUi =
         fullName = fullName,
         owner = owner.toUi(),
         description = description,
+        hasPublicDescription = hasPublicDescription,
         defaultBranch = defaultBranch,
         htmlUrl = htmlUrl,
         stargazersCount = stargazersCount,

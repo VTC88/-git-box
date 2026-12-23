@@ -32,3 +32,4 @@ feature/home/
 - `HomeRepoCardUi.isCurrentUserOwner` set from `observeCurrentUser` (login match on `UserSessionRepository.getUser()`).
 - `categorylist/`: one `HomeCategory` across all platforms, no installed / favourite / starred badges.
 - Per-platform release date: a list filtered to one platform shows that platform's newest build date (`BackendRepoResponse.platformReleases` via `releaseDateFor(platform)` in `toCachedGithubRepoSummary(platform)`); `All` keeps the newest release overall. Feed and Search do the same through `toSummary(platform)`. Matters for repos that release desktop and mobile separately.
+- Charts and category lists use the shared public-card translation setting. Their category and ranking data are unchanged.
