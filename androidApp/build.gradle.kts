@@ -3,6 +3,9 @@ plugins {
 }
 
 android {
+    if (providers.gradleProperty("komiStandalone").orNull == "true") {
+        defaultConfig.applicationIdSuffix = ".cardtranslate"
+    }
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
