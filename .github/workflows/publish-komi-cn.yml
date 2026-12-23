@@ -1,0 +1,49 @@
+name: Publish verified Komi Chinese description APK
+on:
+  push:
+    branches: [release/komi-1.9.4-cn]
+    paths: ['.github/workflows/publish-komi-cn.yml']
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'VTC88/-git-box'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: VTC88/-git-box
+      SOURCE: 7e9aabc85991047e847c32d7aa1ca70de00f5311
+      RUN: '51351161891'
+      TAG: komi-v1.9.4-cn
+      APK: Komi-Store-1.9.4-Translated-Release.apk
+    steps:
+      - name: Publish previously tested CI binary without rebuilding
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh run view "$RUN" --repo "$REPO" --json headSha --jq .headSha)" = "$SOURCE"
+          test "$(gh run view "$RUN" --repo "$REPO" --json conclusion --jq .conclusion)" = success
+          gh run download "$RUN" --repo "$REPO" --name Komi-Store-Android-Release --dir release
+          cd release
+          test "$(stat -c %s "$APK")" = 44972437
+          printf '%s  %s\n' d0a07cff1a9d9bbbf6046a46ac864d62685c3624d145e1ceb09b69ec7e11eafe "$APK" > "$APK.sha256"
+          sha256sum -c "$APK.sha256"
+          cat > notes.md <<'EOF'
+          ## Komi Store 1.9.4 · 中文项目简介增强版
+
+          - 新增独立「自动翻译项目简介」开关，默认开启；保留名称、作者与技术标签。
+          - 沿用现有翻译服务、目标语言与网络设置；支持按需翻译、去重、持久化缓存及失败时原文回退。
+          - Android 8.0+，独立应用包名，可与原版 Komi Store 共存。
+          - 19 项 JVM 测试通过，已在 Android 模拟器验证排行榜趋势与热门；发现、搜索、分类等场景未全部完成真机实测。
+
+          点击 Assets 中的 APK 直接下载安装。此 APK 为已通过 CI 的独立签名 Release 构建，不是 Debug 包。它与此前通过聊天交付的临时签名包签名不同；若已安装后者，不能直接覆盖安装，请先备份需要保留的数据。原版应用无须卸载。
+
+          源码：7e9aabc85991047e847c32d7aa1ca70de00f5311
+          CI：https://github.com/VTC88/-git-box/actions/runs/51351161891
+          EOF
+          gh release create "$TAG" "$APK" "$APK.sha256" --repo "$REPO" --target "$SOURCE" --title "Komi Store 1.9.4 中文简介版" --notes-file notes.md --latest
+          gh release view "$TAG" --repo "$REPO" --json tagName,url,isDraft,isPrerelease,assets
