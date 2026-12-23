@@ -16,19 +16,17 @@ internal fun translatedCardDescription(
     val repository = LocalCardDescriptions.current
     if (!publicDescription || source.isBlank() || repository == null) return source
 
-    // Restart the holder as well as the coroutine: a recycled item must never paint its predecessor's text.
-    return key(repository, source) {
-        val options by repository.options.collectAsStateWithLifecycle()
-        val current = options ?: return@key source
-        key(current) {
-            val result =
-                remember(repository, source, current) {
-                    flow { emit(repository.translate(source, current)) }
-                }
-            val text by result.collectAsStateWithLifecycle(
-                initialValue = repository.cached(source, current) ?: source,
-            )
-            text
-        }
+    // Resolve disabled/loading settings before entering the inline Compose key group.
+    val options = repository.options.collectAsStateWithLifecycle().value ?: return source
+    // Restart both the holder and its coroutine when a recycled card or its language/service changes.
+    return key(repository, source, options) {
+        val result =
+            remember(repository, source, options) {
+                flow { emit(repository.translate(source, options)) }
+            }
+        val text by result.collectAsStateWithLifecycle(
+            initialValue = repository.cached(source, options) ?: source,
+        )
+        text
     }
 }
